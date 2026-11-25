@@ -1,29 +1,98 @@
 use super::hash::{Hashable, H256};
+use ring::digest::{Context, SHA256};
+
+/// Do hashes ko jod kar unka naya hash banata hai (left pehle, right baad mein)
+fn hash_pair(left: &H256, right: &H256) -> H256 {
+    let mut ctx = Context::new(&SHA256);
+    ctx.update(left.as_ref());
+    ctx.update(right.as_ref());
+    let d = ctx.finish();
+    let mut buf = [0u8; 32];
+    buf.copy_from_slice(d.as_ref());
+    buf.into()
+}
 
 /// A Merkle tree.
 #[derive(Debug, Default)]
 pub struct MerkleTree {
+    levels: Vec<Vec<H256>>,
+    leaf_count: usize,
 }
 
 impl MerkleTree {
     pub fn new<T>(data: &[T]) -> Self where T: Hashable, {
-        unimplemented!()
+        if data.is_empty() {
+            return MerkleTree { levels: vec![], leaf_count: 0 };
+        }
+        let mut level: Vec<H256> = data.iter().map(|d| d.hash()).collect();
+        let mut levels: Vec<Vec<H256>> = Vec::new();
+        loop {
+            // taaq taadad ho to aakhri node dobara jod do
+            if level.len() > 1 && level.len() % 2 == 1 {
+                let last = level.last().unwrap().clone();
+                level.push(last);
+            }
+            levels.push(level.clone());
+            if level.len() == 1 {
+                break;
+            }
+            level = level
+                .chunks(2)
+                .map(|pair| hash_pair(&pair[0], &pair[1]))
+                .collect();
+        }
+        MerkleTree { levels, leaf_count: data.len() }
     }
 
     pub fn root(&self) -> H256 {
-        unimplemented!()
+        match self.levels.last() {
+            Some(l) => l[0].clone(),
+            None => H256::default(),
+        }
     }
 
     /// Returns the Merkle Proof of data at index i
     pub fn proof(&self, index: usize) -> Vec<H256> {
-        unimplemented!()
+        if index >= self.leaf_count {
+            return vec![];
+        }
+        let mut proof = Vec::new();
+        let mut idx = index;
+        for level in &self.levels[..self.levels.len() - 1] {
+            proof.push(level[idx ^ 1].clone());
+            idx /= 2;
+        }
+        proof
     }
 }
 
 /// Verify that the datum hash with a vector of proofs will produce the Merkle root. Also need the
 /// index of datum and `leaf_size`, the total number of leaves.
 pub fn verify(root: &H256, datum: &H256, proof: &[H256], index: usize, leaf_size: usize) -> bool {
-    unimplemented!()
+    if leaf_size == 0 || index >= leaf_size {
+        return false;
+    }
+    // tree kitne levels ka banta hai
+    let mut n = leaf_size;
+    let mut depth = 0;
+    while n > 1 {
+        n = (n + 1) / 2;
+        depth += 1;
+    }
+    if proof.len() != depth {
+        return false;
+    }
+    let mut h = datum.clone();
+    let mut idx = index;
+    for sibling in proof {
+        h = if idx % 2 == 0 {
+            hash_pair(&h, sibling)
+        } else {
+            hash_pair(sibling, &h)
+        };
+        idx /= 2;
+    }
+    h == *root
 }
 // DO NOT CHANGE THIS COMMENT, IT IS FOR AUTOGRADER. BEFORE TEST
 

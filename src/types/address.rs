@@ -48,8 +48,11 @@ impl std::fmt::Debug for Address {
 
 impl Address {
     pub fn from_public_key_bytes(bytes: &[u8]) -> Address {
-        unimplemented!()
-    }
+let hash = ring::digest::digest(&ring::digest::SHA256, bytes);
+let hash_bytes = hash.as_ref();
+let mut buffer: [u8; 20] = [0; 20];
+buffer.copy_from_slice(&hash_bytes[12..32]);
+Address(buffer)    }
 }
 // DO NOT CHANGE THIS COMMENT, IT IS FOR AUTOGRADER. BEFORE TEST
 

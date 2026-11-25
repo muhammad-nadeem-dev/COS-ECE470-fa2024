@@ -2,6 +2,10 @@ use super::message::Message;
 use super::peer;
 use super::server::Handle as ServerHandle;
 use crate::types::hash::H256;
+use crate::blockchain::Blockchain;
+use crate::types::block::Block;
+use crate::types::hash::Hashable;
+use std::sync::{Arc, Mutex};
 
 use log::{debug, warn, error};
 
@@ -16,6 +20,7 @@ pub struct Worker {
     msg_chan: smol::channel::Receiver<(Vec<u8>, peer::Handle)>,
     num_worker: usize,
     server: ServerHandle,
+    blockchain: Arc<Mutex<Blockchain>>,
 }
 
 
@@ -24,11 +29,13 @@ impl Worker {
         num_worker: usize,
         msg_src: smol::channel::Receiver<(Vec<u8>, peer::Handle)>,
         server: &ServerHandle,
+        blockchain: &Arc<Mutex<Blockchain>>,
     ) -> Self {
         Self {
             msg_chan: msg_src,
             num_worker,
             server: server.clone(),
+            blockchain: Arc::clone(blockchain),
         }
     }
 
@@ -61,6 +68,53 @@ impl Worker {
                 Message::Pong(nonce) => {
                     debug!("Pong: {}", nonce);
                 }
+                Message::NewBlockHashes(hashes) => {
+                    // jo hashes hamare paas nahi, unhe maango
+                    let mut missing: Vec<H256> = Vec::new();
+                    {
+                        let bc = self.blockchain.lock().unwrap();
+                        for h in hashes.iter() {
+                            if !bc.contains(h) {
+                                missing.push(h.clone());
+                            }
+                        }
+                    }
+                    if !missing.is_empty() {
+                        peer.write(Message::GetBlocks(missing));
+                    }
+                }
+                Message::GetBlocks(hashes) => {
+                    // jo blocks hamare paas hain, wo wapas bhejo
+                    let mut found: Vec<Block> = Vec::new();
+                    {
+                        let bc = self.blockchain.lock().unwrap();
+                        for h in hashes.iter() {
+                            if let Some(b) = bc.get_block(h) {
+                                found.push(b);
+                            }
+                        }
+                    }
+                    if !found.is_empty() {
+                        peer.write(Message::Blocks(found));
+                    }
+                }
+                Message::Blocks(blocks) => {
+                    // naye blocks insert karo, phir sab ko hashes batao
+                    let mut new_hashes: Vec<H256> = Vec::new();
+                    {
+                        let mut bc = self.blockchain.lock().unwrap();
+                        for block in blocks.iter() {
+                            let h = block.hash();
+                            if !bc.contains(&h) {
+                                bc.insert(block);
+                                new_hashes.push(h);
+                            }
+                        }
+                    }
+                    if !new_hashes.is_empty() {
+                        self.server.broadcast(Message::NewBlockHashes(new_hashes));
+                    }
+                }
                 _ => unimplemented!(),
             }
         }
@@ -90,9 +144,11 @@ impl TestMsgSender {
 fn generate_test_worker_and_start() -> (TestMsgSender, ServerTestReceiver, Vec<H256>) {
     let (server, server_receiver) = ServerHandle::new_for_test();
     let (test_msg_sender, msg_chan) = TestMsgSender::new();
-    let worker = Worker::new(1, msg_chan, &server);
-    worker.start(); 
-    (test_msg_sender, server_receiver, vec![])
+    let blockchain = Arc::new(Mutex::new(Blockchain::new()));
+    let worker = Worker::new(1, msg_chan, &server, &blockchain);
+    worker.start();
+    let hashes = blockchain.lock().unwrap().all_blocks_in_longest_chain();
+    (test_msg_sender, server_receiver, hashes)
 }
 
 // DO NOT CHANGE THIS COMMENT, IT IS FOR AUTOGRADER. BEFORE TEST

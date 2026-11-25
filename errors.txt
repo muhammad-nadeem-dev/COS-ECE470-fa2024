@@ -1,0 +1,358 @@
+   Compiling bitcoin v0.1.0 (D:\blockchain\COS-ECE470-fa2024)
+error: expected expression, found `let` statement
+  --> src\main.rs:81:9
+   |
+81 |         let worker_ctx = network::worker::Worker::new(
+   |         ^^^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `;`
+  --> src\main.rs:86:2
+   |
+86 | );
+   |  ^
+   |  |
+   |  expected one of `)`, `,`, `.`, `?`, or an operator
+   |  help: missing `,`
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `;`
+  --> src\main.rs:87:19
+   |
+87 | worker_ctx.start();
+   |                   ^ expected one of `)`, `,`, `.`, `?`, or an operator
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\types\block.rs:61:17
+   |
+61 | #[cfg(any(test, test_utilities))]
+   |                 ^^^^^^^^^^^^^^
+   |
+   = help: expected names are: `docsrs`, `feature`, and `test` and 34 more
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unused import: `crate::types::merkle::MerkleTree`
+ --> src\types\block.rs:3:5
+  |
+3 | use crate::types::merkle::MerkleTree;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `rand::Rng`
+ --> src\types\block.rs:5:5
+  |
+5 | use rand::Rng;
+  |     ^^^^^^^^^
+
+warning: unused imports: `SystemTime` and `UNIX_EPOCH`
+ --> src\types\block.rs:6:17
+  |
+6 | use std::time::{SystemTime, UNIX_EPOCH};
+  |                 ^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unexpected `cfg` condition name: `test_utilities`
+ --> src\types\hash.rs:3:17
+  |
+3 | #[cfg(any(test, test_utilities))]
+  |                 ^^^^^^^^^^^^^^
+  |
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\types\hash.rs:112:17
+    |
+112 | #[cfg(any(test, test_utilities))]
+    |                 ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\types\transaction.rs:33:17
+   |
+33 | #[cfg(any(test, test_utilities))]
+   |                 ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unused import: `rand::Rng`
+ --> src\types\transaction.rs:3:5
+  |
+3 | use rand::Rng;
+  |     ^^^^^^^^^
+
+warning: unused imports: `H256`, `Hashable`, and `transaction::SignedTransaction`
+ --> src\types\mempool.rs:2:12
+  |
+2 |     hash::{Hashable, H256},
+  |            ^^^^^^^^  ^^^^
+3 |     transaction::SignedTransaction,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> src\types\state.rs:1:5
+  |
+1 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\miner\mod.rs:63:16
+   |
+63 | #[cfg(any(test,test_utilities))]
+   |                ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unused imports: `Sender`, `TryRecvError`, and `unbounded`
+ --> src\miner\worker.rs:1:26
+  |
+1 | use crossbeam::channel::{unbounded, Receiver, Sender, TryRecvError};
+  |                          ^^^^^^^^^            ^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `debug`
+ --> src\miner\worker.rs:2:11
+  |
+2 | use log::{debug, info};
+  |           ^^^^^
+
+warning: unnecessary braces around assigned value
+   --> src\miner\mod.rs:141:42
+    |
+141 | ...                   parent = { self.blockchain.lock().unwrap().tip() };
+    |                                ^^                                     ^^
+    |
+    = note: `#[warn(unused_braces)]` (part of `#[warn(unused)]`) on by default
+help: remove these braces
+    |
+141 -                                 parent = { self.blockchain.lock().unwrap().tip() };
+141 +                                 parent = self.blockchain.lock().unwrap().tip();
+    |
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\network\peer.rs:30:16
+   |
+30 | #[cfg(any(test,test_utilities))]
+   |                ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\network\peer.rs:62:16
+   |
+62 | #[cfg(any(test,test_utilities))]
+   |                ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\network\peer.rs:49:20
+   |
+49 |     #[cfg(any(test,test_utilities))]
+   |                    ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\server.rs:235:16
+    |
+235 | #[cfg(any(test,test_utilities))]
+    |                ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\server.rs:239:16
+    |
+239 | #[cfg(any(test,test_utilities))]
+    |                ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\server.rs:270:20
+    |
+270 |     #[cfg(any(test,test_utilities))]
+    |                    ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\network\worker.rs:14:16
+   |
+14 | #[cfg(any(test,test_utilities))]
+   |                ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+  --> src\network\worker.rs:16:16
+   |
+16 | #[cfg(any(test,test_utilities))]
+   |                ^^^^^^^^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\worker.rs:121:16
+    |
+121 | #[cfg(any(test,test_utilities))]
+    |                ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\worker.rs:125:16
+    |
+125 | #[cfg(any(test,test_utilities))]
+    |                ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `test_utilities`
+   --> src\network\worker.rs:139:16
+    |
+139 | #[cfg(any(test,test_utilities))]
+    |                ^^^^^^^^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_utilities)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(test_utilities)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+error[E0616]: field `blocks` of struct `Blockchain` is private
+  --> src\network\worker.rs:76:36
+   |
+76 | ...                   if !bc.blocks.contains_key(h) {
+   |                              ^^^^^^ private field
+
+error[E0616]: field `blocks` of struct `Blockchain` is private
+  --> src\network\worker.rs:90:49
+   |
+90 | ...                   if let Some(b) = bc.blocks.get(h) {
+   |                                           ^^^^^^ private field
+
+error[E0616]: field `blocks` of struct `Blockchain` is private
+   --> src\network\worker.rs:105:36
+    |
+105 | ...                   if !bc.blocks.contains_key(&h) {
+    |                              ^^^^^^ private field
+
+warning: unreachable expression
+  --> src\generator\generator.rs:29:13
+   |
+27 |               unimplemented!();
+   |               ---------------- any code following this expression is unreachable
+28 |
+29 | /             if theta != 0 {
+30 | |                 let interval = time::Duration::from_millis(10 * theta);
+31 | |                 thread::sleep(interval);
+32 | |             }
+   | |_____________^ unreachable expression
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `theta`
+  --> src\generator\generator.rs:25:37
+   |
+25 |     fn generate_transactions(&self, theta: u64) {
+   |                                     ^^^^^ help: if this is intentional, prefix it with an underscore: `_theta`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0616`.
+warning: `bitcoin` (bin "bitcoin") generated 27 warnings
+error: could not compile `bitcoin` (bin "bitcoin") due to 6 previous errors; 27 warnings emitted
+warning: unused dependency `hex`
+  --> Cargo.toml:14:1
+   |
+14 | hex = "0.4"
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `hex`
+warning: unused dependency `hex-literal`
+  --> Cargo.toml:23:1
+   |
+23 | hex-literal = "0.3"
+   | ^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `hex-literal`
+warning: `bitcoin` (manifest) generated 2 warnings
